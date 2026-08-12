@@ -1,1 +1,231 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For Afshal ❤️</title><style>*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff5fa,#ffd9e9,#fff);color:#61243f;font-family:Georgia,serif}.wrap{max-width:850px;margin:auto;padding:25px 15px 60px}.gate{min-height:92vh;display:grid;place-items:center;text-align:center}.box,.letter,.gallery{background:#ffffffd9;border:1px solid white;border-radius:28px;padding:28px;box-shadow:0 20px 60px #7d264022}.box{max-width:520px;width:100%}.heart{font-size:55px}.eyebrow{font:11px Arial;letter-spacing:4px;text-transform:uppercase;color:#b84e77}h1{font-size:clamp(42px,11vw,76px);font-weight:500;line-height:1;margin:12px 0}h1 span{color:#df4f88;font-style:italic}h2{font-size:36px;font-weight:500;text-align:center}input{width:100%;padding:15px;border:1px solid #efb6cd;border-radius:14px;font-size:16px;text-align:center}button{margin-top:14px;width:100%;padding:15px;border:0;border-radius:999px;background:#df548b;color:white;font-weight:bold;font-size:16px}.hidden{display:none}#error{color:#c42f62;font:13px Arial;min-height:22px}.letter{font-size:17px;line-height:1.9}.letter p{white-space:pre-line}.sig{text-align:right;color:#b53d70;font-size:20px}.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.photos img{width:100%;height:300px;object-fit:cover;border-radius:20px}.photos img:last-child{grid-column:span 2}audio{width:100%;margin:15px 0 5px}footer{text-align:center;font:13px Arial;color:#a15a76;padding:30px}@media(max-width:600px){.photos{grid-template-columns:1fr}.photos img,.photos img:last-child{grid-column:auto;height:280px}}</style></head><body><div class="wrap"><section id="gate" class="gate"><div class="box"><div class="heart">💗</div><p class="eyebrow">A secret birthday surprise</p><h1>For <span>Afshal</span></h1><p>Enter the password to open your birthday surprise.</p><input id="pw" type="password" placeholder="Password"><button id="unlock">Open My Surprise 💌</button><div id="error"></div></div></section><main id="content" class="hidden"><section class="box" style="text-align:center"><p class="eyebrow">Made with love</p><h1>Happy Birthday,<br><span>Afshal</span> ❤️</h1><p>To the girl who makes ordinary moments feel special.</p><audio id="music" controls loop><source src="violin.mp3" type="audio/mpeg"></audio></section><section class="letter"><p class="eyebrow">From Ali</p><h2>A Letter For You</h2><div id="letterText"></div></section><section class="gallery"><p class="eyebrow">Our little memories</p><h2>Beautiful Moments ✨</h2><div id="photos" class="photos"></div></section><footer>Made especially for Afshal by Ali ❤️</footer></main></div><script src="payload.js"></script><script>const pw=document.getElementById('pw'),btn=document.getElementById('unlock'),err=document.getElementById('error');async function unlock(){err.textContent='';try{const enc=new TextEncoder(),salt=Uint8Array.from(atob(PAYLOAD.kdf.salt),c=>c.charCodeAt(0));const base=await crypto.subtle.importKey('raw',enc.encode(pw.value),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:PAYLOAD.kdf.iterations,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);const dec=async x=>{const n=Uint8Array.from(atob(x.nonce),c=>c.charCodeAt(0));const ct=Uint8Array.from(atob(x.data),c=>c.charCodeAt(0));return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:n},key,ct))};const text=new TextDecoder().decode(await dec(PAYLOAD.letter));document.getElementById('letterText').innerHTML=text.split(/\n\n/).map(p=>'<p>'+p.replaceAll('\n','<br>')+'</p>').join('');for(const x of PAYLOAD.photos){const plain=await dec(x);const img=document.createElement('img');img.src=URL.createObjectURL(new Blob([plain],{type:x.mime}));img.alt='Memory';document.getElementById('photos').appendChild(img)}document.getElementById('gate').classList.add('hidden');document.getElementById('content').classList.remove('hidden');window.scrollTo(0,0);document.getElementById('music').play().catch(()=>{})}catch(e){err.textContent='Wrong password. Try again ❤️'}}btn.onclick=unlock;pw.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()})</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160812">
+<title>For Afshal — From Ali ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap');
+:root{--pink:#ff6fae;--rose:#e84d8b;--cream:#fff7fb;--ink:#351522}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#120710;color:var(--cream);font-family:'Cormorant Garamond',serif;overflow-x:hidden}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 10%,rgba(255,105,170,.15),transparent 35%),radial-gradient(circle at 20% 80%,rgba(255,180,220,.08),transparent 30%);z-index:0}
+#stars,#petals,#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 3s ease-in-out infinite}
+.petal,.heart{position:absolute;bottom:-30px;opacity:0;animation:rise linear forwards}
+.petal{font-size:18px}.heart{font-size:20px}
+@keyframes twinkle{50%{opacity:.15;transform:scale(.5)}}@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.8}100%{transform:translateY(-115vh) translateX(var(--x)) rotate(360deg);opacity:0}}
+.screen{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:28px 18px}
+.gate{background:radial-gradient(circle at center,#321326 0,#160812 55%,#0b0509 100%)}
+.gate-card{width:min(520px,100%);padding:42px 26px;text-align:center;border:1px solid rgba(255,255,255,.14);border-radius:32px;background:rgba(255,255,255,.055);backdrop-filter:blur(18px);box-shadow:0 30px 100px rgba(0,0,0,.5)}
+.crown{font-size:38px;animation:float 3s ease-in-out infinite}.tiny{font:10px Montserrat,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#f5b6d0}.script{font-family:'Great Vibes',cursive;color:#ff9fc7}
+.gate h1{font-size:clamp(62px,17vw,110px);font-weight:400;line-height:.8;margin:20px 0}.gate p{font-size:18px;color:#e8cbd8}
+input{width:100%;padding:16px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;text-align:center;font:14px Montserrat;outline:none}input::placeholder{color:#d7aebe}
+.btn{margin-top:15px;border:0;border-radius:999px;padding:16px 25px;background:linear-gradient(100deg,#ff76b1,#df3f83);color:#fff;font:600 12px Montserrat;letter-spacing:1px;box-shadow:0 12px 40px rgba(238,69,135,.35);cursor:pointer}
+#error{height:20px;margin-top:10px;font:12px Montserrat;color:#ff9ec5}.hidden{display:none!important}
+.hero{min-height:100svh;background:linear-gradient(180deg,rgba(14,6,11,.1),#120710),url('') center/cover;display:grid;place-items:center;text-align:center;padding:50px 20px}
+.hero-inner{max-width:850px}.hero .tiny{margin-bottom:18px}.hero h2{font-size:clamp(66px,17vw,140px);line-height:.72;margin:15px 0;font-weight:400}.hero h2 span{display:block;font-family:'Great Vibes';font-size:1.05em;color:#ff82b8}.hero-sub{font:300 13px Montserrat;letter-spacing:2px;color:#e9c8d6;max-width:520px;margin:30px auto}
+.scroll{display:inline-block;margin-top:35px;font:10px Montserrat;letter-spacing:3px;text-transform:uppercase;color:#f8b9d2;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(7px)}}@keyframes float{50%{transform:translateY(-8px)}}
+.section{padding:95px 18px;position:relative}.light{background:linear-gradient(180deg,#fff7fb,#ffe7f1);color:var(--ink)}
+.container{max-width:900px;margin:auto}.center{text-align:center}.eyebrow{font:10px Montserrat;letter-spacing:4px;text-transform:uppercase;color:#d94c87}.light .eyebrow{color:#bd4777}
+.title{font-size:clamp(44px,10vw,76px);font-weight:500;line-height:.95;margin:10px 0 35px}.title span{font-family:'Great Vibes';font-weight:400;color:#df4b89}
+.letter-card{background:rgba(255,255,255,.72);border:1px solid rgba(210,85,130,.12);border-radius:32px;padding:32px 25px;box-shadow:0 25px 70px rgba(100,20,50,.1)}
+.letter-card p{font-size:19px;line-height:1.75;margin:0 0 20px}.drop:first-letter{font-size:55px;float:left;line-height:.7;padding-right:7px;color:#df4b89}
+.sig{text-align:right;color:#bd4777;font-size:25px!important}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.photo{grid-column:span 6;min-height:320px;border-radius:26px;overflow:hidden;opacity:0;transform:translateY(35px) scale(.96);transition:1s ease;box-shadow:0 20px 50px rgba(60,10,30,.18)}.photo.show{opacity:1;transform:none}.photo:nth-child(3){grid-column:span 7}.photo:nth-child(4){grid-column:span 5}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:1s}.photo:hover img{transform:scale(1.05)}
+.reveal{opacity:0;transform:translateY(35px);transition:1s ease}.reveal.show{opacity:1;transform:none}
+.night{min-height:100svh;background:radial-gradient(circle at 50% 40%,#3b1630,#120710 62%);text-align:center;display:grid;place-items:center}.night .title{color:#fff}.wish{max-width:650px;font-size:24px;line-height:1.65;color:#edd2df}.final{padding:110px 20px;text-align:center;background:linear-gradient(135deg,#ff5f9d,#bd316f)}.final h2{font-size:clamp(55px,13vw,100px);font-family:'Great Vibes';font-weight:400;margin:0 0 15px}.final p{font:13px Montserrat;letter-spacing:2px}.music{position:fixed;right:16px;bottom:16px;z-index:10;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(30,8,20,.75);color:#fff;backdrop-filter:blur(10px);display:none}
+footer{padding:35px;text-align:center;background:#0b0509;color:#c9a6b6;font:10px Montserrat;letter-spacing:2px}
+@media(max-width:600px){.section{padding:75px 15px}.letter-card{padding:27px 21px}.letter-card p{font-size:18px}.gallery{display:grid;grid-template-columns:1fr}.photo,.photo:nth-child(3),.photo:nth-child(4){grid-column:auto;min-height:360px}.photo:nth-child(even){min-height:280px}}
+
+.cake-wrap{margin:35px auto 10px;text-align:center}
+.cake{position:relative;width:230px;height:190px;margin:0 auto 10px}
+.plate{position:absolute;bottom:15px;left:10px;width:210px;height:25px;border-radius:50%;background:#f4c7d9;box-shadow:0 8px 20px rgba(120,30,70,.15)}
+.cake-body{position:absolute;bottom:35px;left:30px;width:170px;height:85px;border-radius:12px 12px 20px 20px;background:linear-gradient(#ff8fbd,#e95b95);box-shadow:inset 0 -15px rgba(170,30,85,.1)}
+.cake-body:before{content:"";position:absolute;top:-13px;left:-2px;width:174px;height:30px;border-radius:50%;background:#fff1f7;box-shadow:0 4px 0 #ffc0d8}
+.cake-body span,.cake-body small{position:relative;display:block;color:#fff;text-shadow:0 1px 3px #9d3c68}
+.cake-body span{font:13px Montserrat;margin-top:30px}.cake-body small{font:18px 'Great Vibes';margin-top:4px}
+.cake-top{position:absolute;top:63px;left:55px;width:120px;height:30px;border-radius:50%;background:#fff5fa;z-index:2}
+.candle{position:absolute;z-index:3;top:30px;left:108px;width:14px;height:48px;border-radius:7px;background:linear-gradient(90deg,#ffd2e4,#fff);border:1px solid #f3abc8}
+.flame{position:absolute;z-index:4;top:3px;left:103px;font-size:26px;filter:drop-shadow(0 0 8px #ff82b5);animation:flicker .6s infinite alternate}
+@keyframes flicker{to{transform:scale(1.12) rotate(2deg)}}
+.cake.cut{animation:cutCake .8s ease forwards}.cake.cut .flame{opacity:0;transform:scale(0)}
+@keyframes cutCake{50%{transform:scale(1.06) rotate(-2deg)}100%{transform:scale(1)}}
+.letter-open{margin-top:28px}
+.mini-letter{display:none;margin:30px auto 0;max-width:540px;padding:30px;border-radius:28px;background:rgba(255,255,255,.72);box-shadow:0 20px 60px rgba(100,20,50,.12);animation:letterIn .8s ease}
+.mini-letter.show{display:block}
+.envelope{font-size:45px}.mini-letter h3{font:32px 'Great Vibes';color:#d94c87;margin:8px}.mini-letter p{font:17px/1.6 'Cormorant Garamond';color:#6c4353}
+@keyframes letterIn{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div id="petals"></div><div id="hearts"></div>
+
+<section id="gate" class="screen gate">
+  <div class="gate-card">
+    <div class="crown">♕</div>
+    <div class="tiny">A secret made with love</div>
+    <h1><span class="script">For</span><br>Afshal</h1>
+    <p>There is something waiting inside.<br>Only you can open it. ❤️</p>
+    <input id="pw" type="password" placeholder="Enter your secret password" autocomplete="off">
+    <button class="btn" id="unlock">OPEN MY SURPRISE ✦</button>
+    <div id="error"></div>
+  </div>
+</section>
+
+<main id="content" class="hidden">
+<section class="screen hero">
+  <div class="hero-inner reveal">
+    <div class="tiny">20 • 08 • A day worth celebrating</div>
+    <h2>Happy Birthday,<span>Afshal</span></h2>
+    <p class="hero-sub">Tonight, the whole little universe is just for you.</p>
+    <div class="scroll">↓ scroll slowly ↓</div>
+  </div>
+</section>
+
+<section class="section light">
+ <div class="container">
+  <div class="center reveal"><div class="eyebrow">From Ali, with all my heart</div><h2 class="title">A letter I wanted<br><span>you to keep</span></h2></div>
+  <div class="letter-card reveal">
+   <p class="drop">My dearest Afshal,</p>
+   <p>Happy Birthday to the most beautiful person who has found her way into my heart. Today is your day, but somehow I feel like I am the lucky one, because I get to celebrate the fact that you exist and that our paths crossed.</p>
+   <p>I don't know if words can ever completely explain what you mean to me. Sometimes it is the smallest things about you that stay in my mind — your smile, the way you talk, the little things you say, and those moments when you make me smile without even trying.</p>
+   <p>You have become a beautiful part of my life, and I genuinely hope this new year brings you everything your heart quietly wishes for. I hope you laugh more, worry less, achieve the things you dream about, and always remember how special you are.</p>
+   <p>If I could give you one gift beyond anything wrapped in a box, it would be the ability to see yourself through my eyes for just one moment. Maybe then you would understand why your smile means so much to me and why having you in my life feels like something worth being grateful for.</p>
+   <p>On your birthday, I don't just wish you happiness for today. I wish you countless beautiful mornings, peaceful nights, exciting adventures, unforgettable memories, and a life filled with people who truly value your heart.</p>
+   <p>Thank you for being you. Thank you for the memories, the conversations, the laughs, and even the little moments that may seem ordinary but somehow become special because they are connected to you.</p>
+   <p>May this birthday be the beginning of one of the most beautiful chapters of your life. Keep shining, keep smiling, and never forget that you deserve every beautiful thing life has to offer.</p>
+   <p>Happy Birthday once again, my beautiful Afshal. ❤️</p>
+   <p class="sig">Forever yours,<br><strong>Ali</strong> 💗</p>
+  </div>
+ </div>
+</section>
+
+
+<section class="section light" id="birthdayMoment">
+  <div class="container center reveal">
+    <div class="eyebrow">One more little surprise</div>
+    <h2 class="title">Make a <span>wish</span> ✨</h2>
+    <p style="font:300 14px Montserrat;color:#8d6071;max-width:520px;margin:0 auto 25px">
+      Before you see the memories, cut your birthday cake and open the letter I wrote for you.
+    </p>
+
+    <div class="cake-wrap" id="cakeWrap">
+      <div class="cake">
+        <div class="flame" id="flame">🔥</div>
+        <div class="candle"></div>
+        <div class="cake-top"></div>
+        <div class="cake-body"><span>Happy Birthday</span><small>Afshal ❤️</small></div>
+        <div class="plate"></div>
+      </div>
+      <button class="btn" id="cutCake">CUT THE CAKE 🎂</button>
+      <div id="cakeMsg" style="font:13px Montserrat;color:#c04778;margin-top:15px;min-height:20px"></div>
+    </div>
+
+    <div class="letter-open" id="letterOpen">
+      <button class="btn" id="openLetter">OPEN MY LETTER 💌</button>
+    </div>
+
+    <div class="mini-letter" id="miniLetter">
+      <div class="envelope">💌</div>
+      <h3>For Afshal</h3>
+      <p>Some feelings are too beautiful to fit into a single birthday wish.</p>
+      <button class="btn" id="readLetter">READ IT ❤️</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#160812">
+ <div class="container">
+  <div class="center reveal"><div class="eyebrow">Five little pieces of you</div><h2 class="title" style="color:#fff">Moments I would<br><span>choose again</span></h2></div>
+  <div id="photos" class="gallery"></div>
+ </div>
+</section>
+
+<section class="section night">
+ <div class="container center reveal">
+  <div class="eyebrow">Make a wish</div>
+  <h2 class="title">May your next chapter<br><span>be beautiful</span></h2>
+  <p class="wish">May you always have reasons to smile, courage for every dream, peace in every storm, and people around you who make your heart feel at home.</p>
+  <div style="font-size:38px;margin-top:30px">✦　♡　✦</div>
+ </div>
+</section>
+
+<section class="final">
+ <h2>My Queen, Afshal ❤️</h2>
+ <p>HAPPY BIRTHDAY • WITH LOVE • ALI</p>
+</section>
+<footer>Made especially for Afshal · 20 August · ❤️</footer>
+</main>
+
+<audio id="music" loop preload="auto"><source src="violin.mp3" type="audio/mpeg"></audio>
+<button id="musicBtn" class="music" aria-label="Toggle music">♫</button>
+
+<script src="payload.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const pw=$('pw'), btn=$('unlock'), err=$('error'), music=$('music'), musicBtn=$('musicBtn');
+
+function spawn(type,chars){
+ const el=document.createElement('div'); el.className=type; el.textContent=chars[Math.floor(Math.random()*chars.length)];
+ el.style.left=Math.random()*100+'vw'; el.style.setProperty('--x',(Math.random()*180-90)+'px');
+ el.style.animationDuration=(6+Math.random()*6)+'s'; el.style.fontSize=(12+Math.random()*15)+'px';
+ document.getElementById(type==='heart'?'hearts':'petals').appendChild(el); setTimeout(()=>el.remove(),13000);
+}
+for(let i=0;i<70;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDelay=Math.random()*3+'s';document.getElementById('stars').appendChild(s)}
+setInterval(()=>spawn('heart',['♥','♡','❤','💗']),900);
+setInterval(()=>spawn('petal',['✿','❀','❁']),1300);
+
+async function unlock(){
+ err.textContent='';
+ try{
+  const enc=new TextEncoder(),salt=Uint8Array.from(atob(PAYLOAD.kdf.salt),c=>c.charCodeAt(0));
+  const base=await crypto.subtle.importKey('raw',enc.encode(pw.value),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:PAYLOAD.kdf.iterations,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const box=$('photos');
+  for(const x of PAYLOAD.photos){
+   const n=Uint8Array.from(atob(x.nonce),c=>c.charCodeAt(0)),ct=Uint8Array.from(atob(x.data),c=>c.charCodeAt(0));
+   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:n},key,ct);
+   const img=document.createElement('img'); img.src=URL.createObjectURL(new Blob([plain],{type:x.mime})); img.alt='A beautiful memory';
+   const card=document.createElement('div');card.className='photo';card.appendChild(img);box.appendChild(card);
+  }
+  $('gate').classList.add('hidden');$('content').classList.remove('hidden');musicBtn.style.display='block';
+  music.volume=.32; music.play().catch(()=>{});
+  setTimeout(()=>document.querySelectorAll('.reveal').forEach((x,i)=>setTimeout(()=>x.classList.add('show'),i*120)),80);
+  setTimeout(()=>document.querySelectorAll('.photo').forEach((x,i)=>setTimeout(()=>x.classList.add('show'),i*160)),350);
+ }catch(e){err.textContent='That password is not right. Try again, beautiful. ❤️'}
+}
+btn.onclick=unlock;pw.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+musicBtn.onclick=()=>{if(music.paused){music.play();musicBtn.textContent='♫'}else{music.pause();musicBtn.textContent='🔇'}};
+
+const cutCake=document.getElementById('cutCake');
+const cake=document.querySelector('.cake');
+const cakeMsg=document.getElementById('cakeMsg');
+const openLetter=document.getElementById('openLetter');
+const miniLetter=document.getElementById('miniLetter');
+const readLetter=document.getElementById('readLetter');
+if(cutCake){
+  cutCake.onclick=()=>{
+    cake.classList.add('cut');
+    cutCake.textContent='WISH MADE ✨';
+    cakeMsg.textContent='Make your wish, Afshal… and blow out the candle. ❤️';
+    setTimeout(()=>{openLetter.scrollIntoView({behavior:'smooth',block:'center'})},700);
+  };
+}
+if(openLetter){
+  openLetter.onclick=()=>{
+    miniLetter.classList.add('show');
+    openLetter.textContent='LETTER OPENED 💗';
+    openLetter.scrollIntoView({behavior:'smooth',block:'center'});
+  };
+}
+if(readLetter){
+  readLetter.onclick=()=>{
+    document.querySelector('.letter-card').scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(()=>document.querySelector('.letter-card').classList.add('show'),500);
+  };
+}
+</script>
+</body>
+</html>
